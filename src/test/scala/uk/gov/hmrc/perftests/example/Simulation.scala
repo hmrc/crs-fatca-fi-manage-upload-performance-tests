@@ -16,17 +16,18 @@
 
 package uk.gov.hmrc.perftests.example
 import uk.gov.hmrc.performance.simulation.PerformanceTestRunner
-import uk.gov.hmrc.perftests.example.Requests._
+import uk.gov.hmrc.perftests.example.MigratedUserRequests.*
+import uk.gov.hmrc.perftests.example.Requests.*
 
 class Simulation extends PerformanceTestRunner {
 
-  setup("AuthLogin", "Logging in via Auth").withRequests (
+  setup("AuthLogin", "Logging in via Auth").withRequests(
     getAuthLoginPage,
     postAuthLoginCredentials,
     getCRSFATCADashboardPage
   )
 
-  setup("AddFinancialInstitution", "Adding Financial Institution").withActions (
+  setup("AddFinancialInstitution", "Adding Financial Institution").withActions(
     getAddFiPageRedirect,
     getAddFiFormPage,
     postAddFiForm,
@@ -64,7 +65,7 @@ class Simulation extends PerformanceTestRunner {
     postCheckAnswersPage
   )
 
-  setup("ChangeFinancialInstitution", "Changing Financial Institution").withActions (
+  setup("ChangeFinancialInstitution", "Changing Financial Institution").withActions(
     getManageFiPageRedirect,
     getStartChangeFlowPage,
     getChangeBusinessNamePage,
@@ -80,7 +81,7 @@ class Simulation extends PerformanceTestRunner {
     getChangeDetailsUpdatedPage
   )
 
-  setup("RemoveFinancialInstitution", "Removing Financial Institution").withActions (
+  setup("RemoveFinancialInstitution", "Removing Financial Institution").withActions(
     getRemoveUserAccessPage,
     postRemoveUserAccessPage,
     getRemoveOtherAccessPage,
@@ -89,5 +90,34 @@ class Simulation extends PerformanceTestRunner {
     postRemoveFiPage
   )
 
+  setup("MigratedUser", "Migrated user contact details update").withActions(
+    getAuthLoginPage,
+    postMigratedUserAuthLoginCredentials,
+    getManageYourCrsAndFatcaFinancialInstitutionUrl,
+    getContactDetailsNeededPage,
+    getReviewContactDetailsPage,
+    postReviewContactDetailsPage,
+    getNamePage,
+    postNamePage,
+    getEmailPage,
+    postEmailPage,
+    getProvideContactHavePhonePage,
+    postProvideContactHavePhonePage,
+    getProvideContactPhonePage,
+    postProvideContactPhonePage,
+    getProvideContactHaveSecondContactPage,
+    postProvideContactHaveSecondContactPage,
+    getProvideContactHaveSecondContactNamePage,
+    postProvideContactHaveSecondContactNamePage,
+    getProvideContactHaveSecondContactEmailPage,
+    postProvideContactHaveSecondContactEmailPage,
+    getProvideContactSecondContactHavePhonePage,
+    postProvideContactSecondContactHavePhonePage,
+    getProvideContactSecondContactPhonePage,
+    postProvideContactSecondContactPhonePage,
+    getProvideContactCheckAnswersPage,
+    postProvideContactCheckAnswersPage,
+    getProvideContactDetailsUpdatedPage
+  )
   runSimulation()
 }
